@@ -1,50 +1,142 @@
 # Ambition Kit
 
-**Five Claude skills for using AI more ambitiously, not just faster.**
+**Five Claude skills that make AI do bigger work, not just faster work.**
 
-Most people use AI for *speed*: the same task, done quicker. This kit covers the other three kinds of ambition, and adds a check so the bigger result is still right.
+Most people use AI for speed: the same task, done quicker. Ambition Kit adds the other three kinds of ambition, plus a check that keeps the bigger result honest.
 
-| Skill | What it does | Reach for it when… |
+```
+You:    "Make the QBR deck."
+Plain:  A deck with this quarter's numbers.
+/ambition:
+  Altitude → What's the deck for? Catching problems early and moving money.
+             Build the system that does that, tested on last year.
+  Depth    → Start from raw data, not summaries. Test the belief that
+             churn is an onboarding problem. Find the earliest signal.
+  Range    → Bring in a forensic accountant and a short seller, running
+             their actual methods. No role-play.
+  Judge    → Check every number against code, sources or held-out data
+             before it ships.
+```
+
+---
+
+## The five skills
+
+| Skill | What it does | Use it when… |
 |---|---|---|
-| `/ambition` | Runs Altitude, Depth and Range in order, then Outside Judge. Skips any lens that doesn't fit. | Any task worth more than a quick pass. **Start here.** |
-| `/altitude` | Turns the task into the outcome behind it: the output, the decisions it feeds, the system it serves. | You keep making the same kind of request. |
-| `/depth` | Rewrites the task the way a top expert would do it: raw inputs, real methods, a tested assumption, a stretch target. | Money, liability or quality is on the line. |
-| `/range` | Recasts the deliverable as verbs and assembles a cross-field crew, each seat running a real method (no role-play). | The output has to persuade someone or survive an adversary. |
-| `/outside-judge` | Checks claims against something other than the model: code, primary sources, held-out data, third parties. | Before anything goes out the door. |
+| **`/ambition`** | Runs Altitude, Depth and Range in one pass, then Outside Judge. Skips any lens that adds nothing, and asks before running anything expensive. | Any task worth more than a quick pass. **Start here.** |
+| **`/altitude`** | Turns the task into the outcome behind it: the output → the decisions it feeds → the system it serves. Lists what access Claude is missing. | You keep making the same kind of request. |
+| **`/depth`** | Rewrites the task the way a field-leading expert would do it: raw inputs, real instruments, a tested assumption, a stretch target. | Money, liability or quality is on the line. |
+| **`/range`** | Recasts the deliverable's nouns as verbs and assembles a cross-field crew. Each seat runs its field's actual methods and produces something concrete. | The output has to persuade someone or survive an adversary. |
+| **`/outside-judge`** | Checks every important claim against something other than the model that made it: code, primary sources, held-out data, third parties. Reports pass, fail or unverified. | Before anything goes out the door. |
+
+---
 
 ## Install
 
-**Claude (desktop or web):** download `ambition-kit.plugin` from Releases and open it, or upload the folder as a plugin.
+**Claude app (desktop or web)**
+1. Download `ambition-kit.plugin` from [Releases](../../releases).
+2. Open it in Claude and press **Install**.
 
-**Claude Code:**
+**Claude Code**
 ```bash
-/plugin install <path-or-git-url-to-this-repo>
+git clone https://github.com/zpphxd/ambition-kit
+/plugin install ./ambition-kit
 ```
 
-Or copy any folder under `skills/` into `~/.claude/skills/` to use a single skill on its own.
+**Just one skill?** Copy any folder under `skills/` into `~/.claude/skills/`.
 
-## Routing
+---
 
-You don't need to type a slash command. Each skill's description includes the phrases that trigger it:
+## Use it
 
-- "make this more ambitious" / "what's the big version" → **ambition**
-- "what's the goal behind this" → **altitude**
-- "do this like the best in the field" → **depth**
-- "who else should look at this" → **range**
-- "is this right?" / "check this" → **outside-judge**
+You don't need a slash command. Each skill triggers on everyday phrasing:
 
-## Examples
+| Say something like… | Loads |
+|---|---|
+| "make this more ambitious" · "what's the big version of this" | `ambition` |
+| "what's the goal behind this" · "stop me doing this by hand" | `altitude` |
+| "do this like the best in the field" · "go deeper" | `depth` |
+| "who else should look at this" · "poke holes from other angles" | `range` |
+| "is this right?" · "check this before I send it" | `outside-judge` |
 
-- Work examples (commercial insurance) are inside each `SKILL.md`.
-- Everyday examples (dinner, gifts, training, trips, negotiations) are in [`examples/everyday.md`](examples/everyday.md).
+### Real prompts to try
+
+- `/ambition Build my renewal proposal for this account` → becomes a renewal-readiness system that would have caught last year's surprises.
+- `/depth Summarize these loss runs` → claim-level data, frequency and severity by cause, a tested assumption, and a check against held-out years.
+- `/range Write the pitch for our seed round` → a skeptical VC, a market analyst and a regulatory lawyer each run their real method on it.
+- `/outside-judge` on any spreadsheet, memo or proposal you're about to send.
+
+More examples, work and everyday, are in [`examples/everyday.md`](examples/everyday.md). They cover dinner plans, gifts, training plans, trips and negotiations.
+
+---
+
+## How it works
+
+```
+             ┌─────────────┐
+ your task → │  /ambition  │  triage: which lenses fit?
+             └──────┬──────┘
+        ┌───────────┼───────────┐
+        ▼           ▼           ▼
+   /altitude     /depth      /range
+   (outcome)  (expert method) (other fields)
+        └───────────┼───────────┘
+                    ▼
+           one merged prompt → you approve
+                    ▼
+               run with tools
+                    ▼
+             /outside-judge  → pass / fail / unverified
+                    ▼
+                 deliver
+```
+
+**Design rules baked in:**
+- **Depth, not size.** If the method didn't change, it isn't deeper.
+- **No role-play.** Range never says "write like X". It says "do what X does."
+- **No self-grading.** Outside Judge always uses an external check, or labels the result unverified.
+- **Approval before expense.** `/ambition` shows the plan on one screen before it runs.
+
+---
 
 ## Testing
 
-See [`evals/test-plan.md`](evals/test-plan.md) for the tests I use: blind head-to-head runs, planted errors, a role-play check, a check that it doesn't blow up small tasks, and trigger tests.
+[`evals/test-plan.md`](evals/test-plan.md) covers five tests:
+
+1. Blind head-to-head on work you've already finished.
+2. Planted errors for Outside Judge.
+3. A role-play check for Range.
+4. A check that Ambition doesn't blow up small tasks.
+5. Trigger phrases.
+
+If the skill doesn't win at least 3 of the 4 head-to-heads, it isn't adding anything.
+
+---
+
+## Repo layout
+
+```
+ambition-kit/
+├── .claude-plugin/plugin.json
+├── skills/
+│   ├── ambition/SKILL.md
+│   ├── altitude/SKILL.md
+│   ├── depth/SKILL.md
+│   ├── range/SKILL.md
+│   └── outside-judge/SKILL.md
+├── examples/everyday.md
+├── evals/test-plan.md
+└── LICENSE
+```
+
+---
 
 ## Credit
 
-The Speed / Altitude / Depth / Range framework comes from **[ESSAY TITLE — LINK]**. These skills turn its advice into workflows Claude can run.
+The Speed / Altitude / Depth / Range framework comes from **[ESSAY TITLE — LINK]**. Ambition Kit turns its advice into workflows Claude can run.
+
+Built by [Zach Powers](https://github.com/zpphxd). Pull requests welcome, especially new examples and eval cases from your own field.
 
 ## License
 
