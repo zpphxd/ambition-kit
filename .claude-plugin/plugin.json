@@ -1,0 +1,10 @@
+{
+  "name": "ambition-kit",
+  "version": "0.1.0",
+  "description": "Five skills that make Claude more ambitious, not just faster: Altitude (work at the outcome), Depth (work like the field's best expert), Range (bring in other fields' methods), Outside Judge (verify against something other than the model), and Ambition (runs all of them in order).",
+  "author": {
+    "name": "Zach Powers"
+  },
+  "license": "MIT",
+  "keywords": ["ambition", "prompting", "verification", "workflow", "productivity"]
+}
