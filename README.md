@@ -137,7 +137,9 @@ ambition-kit/
 
 ## Credit
 
-The Speed / Altitude / Depth / Range framework comes from **[ESSAY TITLE — LINK]**. Ambition Kit turns its advice into workflows Claude can run.
+The Speed / Altitude / Depth / Range framework comes from Felix Rieseberg's essay **"How to be more ambitious: A tutorial for humans with models"** (October 13, 2026). Read the original. Ambition Kit turns its advice into workflows Claude can run, and [`evals/article-coverage.md`](evals/article-coverage.md) maps each of its techniques to the skill step that carries it out.
+
+This is an independent project. It isn't affiliated with or endorsed by Anthropic.
 
 Built by [Zach Powers](https://github.com/zpphxd). Pull requests welcome, especially new examples and eval cases from your own field.
 
