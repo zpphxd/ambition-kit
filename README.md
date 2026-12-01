@@ -35,7 +35,7 @@ Plain:  A deck with this quarter's numbers.
 ## Install
 
 **Claude app (desktop or web)**
-1. Download `ambition-kit.plugin` from [Releases](../../releases).
+1. Download [`dist/ambition-kit.plugin`](dist/ambition-kit.plugin) (click **Download raw file**).
 2. Open it in Claude and press **Install**.
 
 **Claude Code**
