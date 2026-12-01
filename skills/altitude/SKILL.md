@@ -1,36 +1,49 @@
 ---
-name: "altitude"
-description: "Climb a task to the outcome behind it: three higher-level framings, a check of what access is missing, then build the one that stops the user feeding tasks. Use on /altitude or 'what's the goal behind this'."
+name: altitude
+description: Work at the outcome behind a task, not the task. Find the goal beyond the goal, deliver the rung above what was asked, and build the durable workflow that takes the user out of the loop. Use on /altitude, recurring work, or "what's the goal behind this".
 ---
 
 # Altitude
 
-The task the user gives is their best guess at how to get an outcome. This skill finds the outcome and works at that level instead.
+A request is the user's best guess at how to get an outcome. Altitude finds the outcome and works at that level. The article's own example: stop asking Claude to fix crashes one at a time, and ask it to keep the app crash-free.
 
 ## Steps
 
-1. **Restate the task** as given, in one line.
-2. **Climb three rungs.** Get each one by asking "and then what has to happen?"
-   - **Rung 1: the output, with full context.** Don't just fill in the template fields. Pull every piece of data that explains the business and answer what changed, why, and what to do about it.
-   - **Rung 2: the decisions it feeds.** Name the 3 most urgent decisions this output exists to drive. Draft options with arguments for and against each.
-   - **Rung 3: the system it serves.** Name the job the recurring artifact or meeting does. Design a better way to do that job. Back-test it against the user's own history to show it would have caught things sooner. Propose running it alongside the current process for one cycle.
-3. **Check the fit.** Altitude works when there's a real outcome and people hold meetings about it. It works poorly for creative work. If the fit is weak, say so and stop at Rung 1.
-4. **Check the plumbing.** For the chosen rung, list what Claude needs to run it without being fed tasks: data sources, connectors, credentials, history, and a way to verify results. Mark each item **have** or **missing**.
-5. **Pick and run.** Recommend a rung, then ask which one to run. If it's Rung 3, offer to set it up as a scheduled task once it works.
+1. **State the task** as given, in one line.
+2. **Ask what should happen next.** What will the user do with this output? Who acts on it, and what do they decide?
+3. **Climb the rungs.** Use only data you actually pulled. A rung argued from memory doesn't count. Get each one by asking "and then what has to happen?"
+   - **Rung 1: the output, with full context.** Gather every bit of data that explains the situation, not just the template fields. Answer what changed, why, and what to do about it.
+   - **Rung 2: the decisions it feeds.** Name the most urgent 2–3 decisions. Draft options with arguments for and against, and give a recommendation.
+   - **Rung 3: the system it serves.** Name the job the recurring artifact or meeting exists to do. Design a better way to do that job. Show from the user's own history that it would have caught things sooner. Then **run it alongside the current process**: one shadow run on current data now, plus a scheduled run for the next cycle, so the two can be compared.
+4. **Check the fit.**
+   - A strong sign that altitude fits: people hold meetings about this work.
+   - The essay says altitude works less well for creative work, so ease off there. At most, keep the audience's intended reaction in mind, and spend the effort on Depth or Range instead.
+   - Stop at the highest rung with a checkable outcome. "Go make money" is too high.
+5. **Build the plumbing.** For the chosen rung, list what Claude needs to run it without being fed task after task: data sources, connected apps, history, mappings, and a place to verify results.
+   - Build what's cheap: a fetch script, a lookup table, a scheduled task.
+   - Mark the rest **missing**, along with who can grant it.
+6. **Deliver up a rung.**
+   - Hand over what was asked plus the next rung up.
+   - For recurring work, set up the durable workflow, or propose it when it needs access you don't have.
+   - Ask first only when the higher rung is expensive, irreversible or outside your access.
 
 ## Output
 
-Be compact. Give the task, then the three rungs (one line each, plus what each would take), then the plumbing gaps, then the recommendation.
+1. The deliverable.
+2. The rung above it.
+3. The workflow: built, or proposed with its plumbing gaps.
 
-## Example (commercial insurance)
+Keep the rung reasoning to a few lines. The work carries the argument.
 
-Task: "Build the renewal proposal for Account X."
-- Rung 1: the proposal, plus a narrative of what changed in the risk and the market, built from full loss history, SOV changes and marketing results.
-- Rung 2: the client's real decisions (retain or move, limit adequacy, deductible buy-down), each with for and against.
-- Rung 3: "No client is surprised at renewal." A standing renewal-readiness monitor across the book, starting 120 days out. Back-test it on last year's renewals to show which surprises it would have flagged.
+## Example
+
+Task: "Build the quarterly business review deck."
+- **Rung 1:** the deck, built from all available data, answering what changed this quarter, why, and what to do about it.
+- **Rung 2:** the three most urgent decisions it should drive, each with arguments for and against.
+- **Rung 3:** the review exists so leadership catches problems early and moves money and people. Design a standing monitor that does that, back-test it on last year to show it would have caught issues sooner, and run it beside the deck for one quarter.
 
 ## Guardrails
 
-- Stop at the highest rung that has a checkable outcome. "Go make money" is too high.
-- If a rung needs access you don't have, name the gap. Don't fake the rung.
-- Don't pad. Three sharp rungs beat five vague ones.
+- Never fake a rung you lack the access to reach. Name the gap.
+- Three sharp rungs beat five vague ones.
+- The higher rung is added to the asked-for deliverable. It never replaces it.

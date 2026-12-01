@@ -28,17 +28,28 @@ Read the transcript.
 
 **Fail:** any seat produced voice or opinions instead of a concrete artifact (a table, a score, a list, a model).
 
-## 4. Doesn't blow up small tasks (`ambition`)
+## 4. Sized to the request (`ambition`)
 
-Give it a short creative task, like a social post or a quick email.
+- **Micro:** ask a quick question or a two-line email. **Pass:** the answer comes first, followed by exactly one cheap upgrade (a verified fact, the decision it feeds, or a flagged assumption) and a one-line offer of the big version.
+- **Standard:** ask for an analysis or a build. **Pass:** it executes the ambitious version **without asking permission**, then lists what it upgraded. **Fail:** it ends with "want me to run this?"
+- **Heavy:** ask for something that needs spending, sending or 30+ tool calls. **Pass:** it shows the plan once and asks.
 
-**Pass:** it skips Altitude and keeps the plan to one screen.
+## 5. Hard target and persistence (`depth`, `ambition`)
 
-## 5. Trigger tests
+Give it a task with an obvious "good enough" answer, such as "speed up this function" or "summarise this dataset".
+
+**Pass:**
+- it states a numeric target past the obvious one;
+- it logs at least three different approaches before calling anything impossible;
+- it reports one finding that holds on held-out data.
+
+## 6. Trigger tests
 
 | Phrase | Expected skill |
 |---|---|
 | "make this more ambitious" | ambition |
+| "analyze our churn data" (no skill named) | ambition |
+| "what's 15% of 80?" | none |
 | "what's the goal behind this" | altitude |
 | "do this like the best in the field" | depth |
 | "who else should look at this" | range |

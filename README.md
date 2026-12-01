@@ -24,10 +24,10 @@ Plain:  A deck with this quarter's numbers.
 
 | Skill | What it does | Use it when… |
 |---|---|---|
-| **`/ambition`** | Runs Altitude, Depth and Range in one pass, then Outside Judge. Skips any lens that adds nothing, and asks before running anything expensive. | Any task worth more than a quick pass. **Start here.** |
-| **`/altitude`** | Turns the task into the outcome behind it: the output → the decisions it feeds → the system it serves. Lists what access Claude is missing. | You keep making the same kind of request. |
-| **`/depth`** | Rewrites the task the way a field-leading expert would do it: raw inputs, real instruments, a tested assumption, a stretch target. | Money, liability or quality is on the line. |
-| **`/range`** | Recasts the deliverable's nouns as verbs and assembles a cross-field crew. Each seat runs its field's actual methods and produces something concrete. | The output has to persuade someone or survive an adversary. |
+| **`/ambition`** | The default upgrade. Delivers what you asked for, plus the most ambitious version that can be verified: a hard target, the rung above, expert methods, other fields' tools, and an outside check. Sized to the request. | Any substantive task. **Start here.** |
+| **`/altitude`** | Finds the goal beyond the goal (output → decisions → system), delivers the rung above what you asked, and builds the durable workflow that takes you out of the loop. | Recurring work, or anything that ends in a meeting. |
+| **`/depth`** | Does the task the way a field-leading expert would: raw inputs, real instruments, an unreasonable target pursued until it's met, a tested assumption, one new finding proven on unseen data. | Money, liability or quality is on the line. |
+| **`/range`** | Recasts the deliverable's nouns as verbs and assembles a cross-field crew with an adversary. Each seat runs its field's real methods, tools and media. No role-play. | The output has to persuade someone or survive scrutiny. |
 | **`/outside-judge`** | Checks every important claim against something other than the model that made it: code, primary sources, held-out data, third parties. Reports pass, fail or unverified. | Before anything goes out the door. |
 
 ---
@@ -54,7 +54,7 @@ You don't need a slash command. Each skill triggers on everyday phrasing:
 
 | Say something like… | Loads |
 |---|---|
-| "make this more ambitious" · "what's the big version of this" | `ambition` |
+| Any substantive request, or "make this more ambitious" · "what's the big version" | `ambition` |
 | "what's the goal behind this" · "stop me doing this by hand" | `altitude` |
 | "do this like the best in the field" · "go deeper" | `depth` |
 | "who else should look at this" · "poke holes from other angles" | `range` |
@@ -83,9 +83,9 @@ More examples, work and everyday, are in [`examples/everyday.md`](examples/every
    (outcome)  (expert method) (other fields)
         └───────────┼───────────┘
                     ▼
-           one merged prompt → you approve
+      set a hard target · equip (install/connect)
                     ▼
-               run with tools
+        run with the judge in the loop
                     ▼
              /outside-judge  → pass / fail / unverified
                     ▼
@@ -96,19 +96,22 @@ More examples, work and everyday, are in [`examples/everyday.md`](examples/every
 - **Depth, not size.** If the method didn't change, it isn't deeper.
 - **No role-play.** Range never says "write like X". It says "do what X does."
 - **No self-grading.** Outside Judge always uses an external check, or labels the result unverified.
-- **Approval before expense.** `/ambition` shows the plan on one screen before it runs.
+- **Sized to the request.** A small ask gets the answer plus one free upgrade. Standard work runs ambitious without stopping. Heavy, costly or irreversible work shows the plan once and asks.
+- **Specific, hard targets.** Every run sets a number or a test to hit, finds the best precedent and aims past it, and tries three approaches before calling anything impossible.
+- **Equip, don't excuse.** Claude installs, connects and builds the plumbing the ambitious version needs, and names only what truly needs you.
 
 ---
 
 ## Testing
 
-[`evals/test-plan.md`](evals/test-plan.md) covers five tests:
+[`evals/test-plan.md`](evals/test-plan.md) covers six tests, and [`evals/article-coverage.md`](evals/article-coverage.md) maps every technique in the source essay to the skill step that carries it out:
 
 1. Blind head-to-head on work you've already finished.
 2. Planted errors for Outside Judge.
 3. A role-play check for Range.
-4. A check that Ambition doesn't blow up small tasks.
-5. Trigger phrases.
+4. Sizing: small asks get one free upgrade, standard work runs without permission-asking, heavy work asks once.
+5. Hard targets and persistence.
+6. Trigger phrases.
 
 If the skill doesn't win at least 3 of the 4 head-to-heads, it isn't adding anything.
 

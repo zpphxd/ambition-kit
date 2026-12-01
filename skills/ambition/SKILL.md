@@ -1,33 +1,65 @@
 ---
-name: "ambition"
-description: "Run a task through Altitude, Depth and Range in one pass, then send the result to Outside Judge. Use on /ambition, 'make this more ambitious', 'what's the big version of this', or for any task worth more than a quick pass."
+name: ambition
+description: Load alongside any other skill whenever a request produces work: code, analysis, a document, a model, a plan, research or a decision. Delivers what was asked, then a verified upgrade sized to the request. Skip for chit-chat, single facts and one-line rewrites. Also on /ambition, "make this more ambitious", "what's the big version".
 ---
 
 # Ambition
 
-This skill chains the other four: **altitude**, then **depth**, then **range**, then **outside-judge**. It turns a routine request into the most ambitious version that can still be verified.
+Speed (the same work, done faster) is the floor, not the goal. Deliver what was asked, then push the work along the axis that matters most:
 
-## Steps
+- **Altitude:** the outcome behind the task.
+- **Depth:** how the best in the field would do it.
+- **Range:** what other fields would bring.
 
-1. **Triage (one line each).** Say which lenses fit this task:
-   - Altitude fits when there's a real outcome and meetings about it. It's weak for creative work.
-   - Depth fits when quality matters and raw data or expert methods exist.
-   - Range fits when the deliverable has to persuade, decide or withstand an adversary.
-   Skip any lens that doesn't fit, and say why.
-2. **Altitude.** Follow the altitude skill. Recommend one rung and keep its plumbing-gap list.
-3. **Depth**, applied at that rung. Follow the depth skill: four questions, an assumption to test, a stretch target.
-4. **Range**, applied at that rung. Follow the range skill: verbs, the crew, the top 3 seats with their methods.
-5. **One prompt.** Merge everything into a single rewritten prompt. Lead with the chosen rung, then depth's raw inputs, methods and stretch target, then range's seats, then the outside check.
-6. **Get approval.** Show the original task next to the ambitious version, plus the plumbing gaps. Ask: run it, scale it back, or fix the gaps first?
-7. **Execute and judge.** Run it with real tools, using parallel subagents for the range seats if available. Then run the outside-judge skill on the result before delivering anything.
+Then prove the result with something other than the model that made it. This skill decides *how much*. The `altitude`, `depth`, `range` and `outside-judge` skills hold the method. Follow them; don't restate them.
 
-## Output, before running
+## 0. Size the request
 
-At most one screen: the triage, the chosen rung, the merged prompt, the gaps, and the question.
+- **Micro** (a short answer, a quick fix):
+  - Do it, then add one upgrade only if it is nearly free and would change something: a key fact checked against a source, or a flagged assumption the answer depends on.
+  - No upsell. Mention the bigger version only when it would clearly change the user's decision.
+- **Standard** (most real work, up to about 30 tool calls): execute without asking.
+  - **Always** run step 1 (the target and its time box) and step 4 (the judge).
+  - From Altitude, Depth and Range, run **the one axis most likely to change the user's decision or confidence**. Add a second axis only if it costs fewer than about 10 tool calls.
+  - Skip any step whose only output would be prose *about* the task.
+- **Heavy** (past about 30 tool calls, spending money, irreversible actions, or other people's systems): show the plan on one screen, ask once, then execute.
+
+Never ask permission to be more ambitious. Ask only about cost, risk or authority.
+
+## 1. Target and time box
+
+- Write the goal as a number or a test the result must pass, never "do your best." Specific hard goals beat "do your best."
+- Make it audacious and treat it as reasonable.
+- **Precedent:** for Standard and Heavy work, *retrieve* the best existing example (a search, the user's own best past work, a benchmark) and aim past it. Recalling an example from memory doesn't count.
+- **Time box:** set the budget in tool calls or minutes. Audacious goals pair with tight deadlines.
+- When the target looks impossible, don't declare it impossible. Keep trying different approaches until the time box ends. Then report the best result reached, what blocked the rest, and the next approach you'd try.
+
+## 2. Run the chosen axis
+
+- **Altitude** (`altitude` skill): deliver the asked-for item **plus** the rung above it, such as the decisions it feeds or the system it serves. Build the durable workflow when the work recurs and the plumbing is cheap. Use it lightly on creative work, which the essay says altitude suits less.
+- **Depth** (`depth` skill): use raw inputs and real instruments, test one load-bearing assumption against the data, and produce new knowledge validated on data it wasn't drawn from. *The last one only when there is data to mine.*
+- **Range** (`range` skill): nouns into verbs, then run the 1–2 highest-leverage fields' actual methods, tools or media, including an adversarial one when the work must survive scrutiny.
+
+## 3. Equip yourself
+
+Install packages, use connected apps, search the connector registry, and build cheap plumbing (a fetch script, a mapping, a test harness). Name only what truly needs the user: credentials, access, money.
+
+## 4. Judge in the loop
+
+Build the outside check **first**: a test, held-out data, the primary source, or an independent recompute. Run it during the work, iterate until it passes or the time box ends, and finish with an `outside-judge` pass on anything that will be acted on or sent.
+
+## 5. Deliver
+
+1. **What they asked for, first.** Complete and usable.
+2. **What I upgraded:** at most 3 bullets. Each bullet points to something that ran or was retrieved in this session.
+3. **Unlocks:** one line on what data, access or time would reach the next level, if any.
+
+Report a stretch attempt that fell short honestly, with its evidence. That beats a sandbagged safe answer. Permission to fail is part of the method.
 
 ## Guardrails
 
-- If a lens adds nothing, skip it. Ambition is not the same as length.
-- Don't run it before approval. The ambitious version can be expensive, and the user picks the scope.
-- Don't deliver without the outside-judge pass.
-- If a gap blocks the ambitious version, deliver the best version possible now and name what would unlock the rest.
+- **Proof of work.** Every upgrade bullet must point to something that ran or was retrieved this session: a file, a query result, a test, a source URL or a subagent's output. Nothing to point to means no bullet. Never invent a finding to fill the section.
+- **Ambition is not length.** Every addition must change a decision or raise confidence. Cut the rest.
+- Never drop or delay the deliverable that was asked for.
+- No role-play: prompts to subagents name a method and its inputs, never a persona. No self-grading. Anything unverified stays labeled.
+- Ambition applies to the work, not to authority. Sending, spending, deleting and acting in other people's systems still need the user's yes.
